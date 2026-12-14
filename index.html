@@ -72,7 +72,7 @@
 <body>
 <header>
   <h1>Impressions and Feelings: the ACT Method</h1>
-  <p>Cambridge Lower Secondary English, Stage 7. Turn what a character does into what they are like or how they feel. <span style="color:#9aa3b2">(Version 11)</span></p>
+  <p>Cambridge Lower Secondary English, Stage 7. Turn what a character does into what they are like or how they feel. <span style="color:#9aa3b2">(Version 12)</span></p>
   <nav>
     <button data-v="guide" class="on">1. Guide</button>
     <button data-v="quiz">2. Quiz</button>
@@ -286,7 +286,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
       }
       html += '<div class="line" id="box-' + q.id + '"><label>' + esc(q.line || '') + '</label>';
       if (q.kind === 'label' || q.kind === 'type') {
-        html += '<input type="text" maxlength="40" data-q="' + q.id + '" placeholder="trait, feeling, evidence or action">' + chipsFor(q, ['trait', 'feeling', 'evidence', 'action']);
+        html += '<input type="text" maxlength="40" data-q="' + q.id + '" placeholder="trait, feeling or action">' + chipsFor(q, ['trait', 'feeling', 'action']);
       } else if (q.kind === 'word') {
         html += '<input type="text" maxlength="80" data-q="' + q.id + '" placeholder="One word (you can add more)">' +
           '<div class="hint">Choose the word that fits best, or use your own.</div>' + chipsFor(q, q.bank || []);
