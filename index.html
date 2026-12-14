@@ -140,16 +140,6 @@
   <div class="card" id="status" hidden></div>
 
   <div id="quizArea" hidden>
-    <div class="card">
-    <h2>Word bank</h2>
-    <p>Use these words in your answers. You can also tap them under each question.</p>
-    <div class="bank">
-      <div class="t"><b>Traits</b> (what someone <b>is</b> like)<div class="chips" id="bankTraits"></div></div>
-      <div class="f"><b>Feelings</b> (how someone <b>feels now</b>)<div class="chips" id="bankFeels"></div></div>
-    </div>
-    <h3>Words that score nothing</h3>
-    <p><b>nice, good, bad, OK</b>: too vague. <b>Any action</b> ("he took it"): that is evidence, not a trait or feeling.</p>
-    </div>
     <div id="progress"><span id="progText"></span><span id="saveText" class="hint"></span></div>
     <div id="questions"></div>
     <div class="card">
@@ -218,7 +208,6 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
   api('quiz').then(function (d) {
     if (!d || !d.wordBank || !d.questions) throw new Error('The Google Sheet is running a different quiz\'s script. Please tell your teacher.');
     QUIZ = d;
-    renderBank(d.wordBank);
     $('quizInfo').textContent = d.questions.length + ' questions. Everything you write is saved as you go. You have ' +
       d.maxAttempts + ' attempts. Your ' + (d.gradePolicy === 'LATEST' ? 'latest' : 'best') + ' score counts.';
     $('idWrap').hidden = !d.useStudentId;
@@ -274,10 +263,10 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
       }
       lastPassage = q.passage;
       html += '<div class="q" id="box-' + q.id + '"><div class="num">Question ' + (i + 1) + '</div><div class="prompt">' + esc(q.prompt) + '</div>';
-      if (q.kind === 'type') {
-        q.options.forEach(function (o) {
-          html += '<button type="button" class="opt" data-q="' + q.id + '" data-a="' + o.letter + '">' + o.letter + ') ' + esc(o.text) + '</button>';
-        });
+      if (q.kind === 'label') {
+        html += '<input type="text" maxlength="60" data-q="' + q.id + '" placeholder="Write: trait, feeling, evidence or action">' +
+          '<div class="hint">Does this question want a trait, a feeling, evidence or an action? Tap one or type it.</div><div class="chips">' +
+          ['trait', 'feeling', 'evidence', 'action'].map(function (w) { return '<button type="button" class="chip" data-fill="' + q.id + '">' + w + '</button>'; }).join('') + '</div>';
       } else if (q.kind === 'word') {
         html += '<input type="text" maxlength="60" data-q="' + q.id + '" placeholder="One word">';
         html += '<div class="hint">Tap a word to use it, or type your own.</div><div class="chips">' +
