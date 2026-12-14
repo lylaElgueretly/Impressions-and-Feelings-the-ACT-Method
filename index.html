@@ -68,7 +68,7 @@
 <body>
 <header>
   <h1>Impressions and Feelings: the ACT Method</h1>
-  <p>Cambridge Lower Secondary English, Stage 7. Turn what a character does into what they are like or how they feel. <span style="color:#9aa3b2">(Version 8)</span></p>
+  <p>Cambridge Lower Secondary English, Stage 7. Turn what a character does into what they are like or how they feel. <span style="color:#9aa3b2">(Version 9)</span></p>
   <nav>
     <button data-v="guide" class="on">1. Guide</button>
     <button data-v="quiz">2. Quiz</button>
@@ -266,7 +266,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
     var html = '', lastPart = '', lastPassage = null;
     QUIZ.questions.forEach(function (q, i) {
       if (q.part !== lastPart) { html += '<h2 class="partHead">' + esc(q.part) + '</h2>'; lastPart = q.part; lastPassage = null; }
-      if (q.passage && q.passage !== lastPassage) {
+      if (q.passage) {
         var pp = q.passage.split('\n\n'), pt = pp.length > 1 ? pp.shift() : '';
         html += '<div class="passage">' + (pt ? '<b>' + esc(pt) + '</b>\n\n' : '') + esc(pp.join('\n\n')) + '</div>';
       }
@@ -282,9 +282,13 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
           QUIZ.wordBank.traits.map(function (w) { return '<button type="button" class="chip t" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') +
           QUIZ.wordBank.feelings.map(function (w) { return '<button type="button" class="chip f" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') + '</div>';
       } else if (q.kind === 'evidence') {
-        html += '<textarea maxlength="400" data-q="' + q.id + '" placeholder="Copy the words from the extract"></textarea>';
+        html += '<textarea maxlength="400" data-q="' + q.id + '" placeholder="Copy the words from the extract"></textarea>' + '<div class="hint">Word bank: tap a word to add it.</div><div class="chips">' +
+          QUIZ.wordBank.traits.map(function (w) { return '<button type="button" class="chip t" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') +
+          QUIZ.wordBank.feelings.map(function (w) { return '<button type="button" class="chip f" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') + '</div>';
       } else {
-        html += '<textarea maxlength="400" data-q="' + q.id + '" placeholder="Write your full answer"></textarea><div class="hint">Use: one word from the word bank, then "because", then a quotation.</div>';
+        html += '<textarea maxlength="400" data-q="' + q.id + '" placeholder="Write your full answer"></textarea><div class="hint">Use: one word from the word bank, then "because", then a quotation.</div>' + '<div class="hint">Word bank: tap a word to add it.</div><div class="chips">' +
+          QUIZ.wordBank.traits.map(function (w) { return '<button type="button" class="chip t" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') +
+          QUIZ.wordBank.feelings.map(function (w) { return '<button type="button" class="chip f" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') + '</div>';
       }
       html += '</div>';
     });
@@ -300,8 +304,10 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
     });
     $('questions').querySelectorAll('[data-fill]').forEach(function (b) {
       b.onclick = function () {
-        var input = $('questions').querySelector('input[data-q="' + b.dataset.fill + '"]');
-        input.value = b.textContent; setAnswer(b.dataset.fill, b.textContent, true);
+        var input = $('questions').querySelector('[data-q="' + b.dataset.fill + '"]:not(button)');
+        if (input.tagName === 'TEXTAREA' && input.value.trim()) input.value = input.value.replace(/\s*$/, ' ') + b.textContent;
+        else input.value = b.textContent;
+        setAnswer(b.dataset.fill, input.value, true);
       };
     });
     QUIZ.questions.forEach(function (q) { paint(q.id); });
