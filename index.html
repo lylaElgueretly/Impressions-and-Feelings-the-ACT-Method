@@ -72,7 +72,7 @@
 <body>
 <header>
   <h1>Impressions and Feelings: the ACT Method</h1>
-  <p>Cambridge Lower Secondary English, Stage 7. Turn what a character does into what they are like or how they feel. <span style="color:#9aa3b2">(Version 13)</span></p>
+  <p>Cambridge Lower Secondary English, Stage 7. Turn what a character does into what they are like or how they feel. <span style="color:#9aa3b2">(Version 14)</span></p>
   <nav>
     <button data-v="guide" class="on">1. Guide</button>
     <button data-v="quiz">2. Quiz</button>
@@ -214,12 +214,17 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
     "At home, Mum was sitting at the kitchen table with the electricity bill in front of her. She rubbed her forehead and sighed. \"I don't know how we're going to pay this one,\" she said quietly.\n\n" +
     "George kept his hand on the note in his pocket. He thought about the trainers in the shop window on the high street. I could picture Josh and Matt's faces when I walked into school wearing them. Then he looked at Mum again.";
   function fixPassage(p) { return /^George \(exam paper extract\)/.test(String(p || '')) ? GEORGE_TEXT : p; }
+  /* Step headings must not contain the answer words trait, feeling or action. */
+  function fixLine(t) {
+    return String(t || '').replace('2. Action: what does the character do?', '2. What does the character do or say?')
+      .replace('3. Change it: which trait does this show?', '3. Change it into one word').replace('3. Change it: which feeling does this show?', '3. Change it into one word');
+  }
   function fixPrompt(t) { return String(t || '').replace(' (Line 48)', ''); }
 
   /* ---------- load ---------- */
   api('quiz').then(function (d) {
     if (!d || !d.wordBank || !d.questions) throw new Error('The Google Sheet is running a different quiz\'s script. Please tell your teacher.');
-    d.questions.forEach(function (q) { q.passage = fixPassage(q.passage); q.prompt = fixPrompt(q.prompt); });
+    d.questions.forEach(function (q) { q.passage = fixPassage(q.passage); q.prompt = fixPrompt(q.prompt); q.line = fixLine(q.line); });
     QUIZ = d;
     $('quizInfo').textContent = d.questions.length + ' questions. Everything you write is saved as you go. You have ' +
       d.maxAttempts + ' attempts. Your ' + (d.gradePolicy === 'LATEST' ? 'latest' : 'best') + ' score counts.';
@@ -421,7 +426,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
   function loadReview() { api('review').then(renderReview).catch(function (e) { msg(e.message, 'err'); }); }
 
   function renderReview(r) {
-    r.items.forEach(function (it) { it.passage = fixPassage(it.passage); it.prompt = fixPrompt(it.prompt); });
+    r.items.forEach(function (it) { it.passage = fixPassage(it.passage); it.prompt = fixPrompt(it.prompt); it.line = fixLine(it.line); });
     msg(''); $('status').hidden = true; $('quizArea').hidden = true;
     var html = '<div class="card"><h2>Your answers</h2><p class="big">' + r.score + ' / ' + r.total + '</p>' +
       (r.pending ? '<p>' + r.pending + ' answers are waiting for your teacher to check.</p>' : '') +
