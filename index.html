@@ -216,6 +216,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbynDtH2j7GtBXSy2wX828ZP_F
 
   /* ---------- load ---------- */
   api('quiz').then(function (d) {
+    if (!d || !d.wordBank || !d.questions) throw new Error('The Google Sheet is running a different quiz\'s script. Please tell your teacher.');
     QUIZ = d;
     renderBank(d.wordBank);
     $('quizInfo').textContent = d.questions.length + ' questions. Everything you write is saved as you go. You have ' +
