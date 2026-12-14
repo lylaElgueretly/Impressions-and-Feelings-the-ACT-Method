@@ -263,7 +263,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
       }
       lastPassage = q.passage;
       html += '<div class="q" id="box-' + q.id + '"><div class="num">Question ' + (i + 1) + '</div><div class="prompt">' + esc(q.prompt) + '</div>';
-      if (q.kind === 'label') {
+      if (q.kind === 'label' || q.kind === 'type') {
         html += '<input type="text" maxlength="60" data-q="' + q.id + '" placeholder="Write: trait, feeling, evidence or action">' +
           '<div class="hint">Does this question want a trait, a feeling, evidence or an action? Tap one or type it.</div><div class="chips">' +
           ['trait', 'feeling', 'evidence', 'action'].map(function (w) { return '<button type="button" class="chip" data-fill="' + q.id + '">' + w + '</button>'; }).join('') + '</div>';
@@ -309,6 +309,22 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
     $('progText').textContent = 'Answered ' + n + ' of ' + QUIZ.questions.length + ' | Attempt ' + ATTEMPT + ' of ' + QUIZ.maxAttempts;
   }
 
+  /* The older script marks Part 1 by letter; the pupil still writes the word. */
+  var TYPE_WORDS = [['A', /trait|character|personality/], ['B', /feel|emotion|mood/], ['C', /evidence|quot|detail|cop(y|ied)/], ['D', /action|what (he|she|they) do/]];
+  function toWire(answers) {
+    var out = {};
+    QUIZ.questions.forEach(function (q) {
+      var v = String(answers[q.id] || '').trim();
+      if (q.kind === 'type' && v) {
+        var low = v.toLowerCase(), hit = '';
+        TYPE_WORDS.forEach(function (p) { if (!hit && p[1].test(low)) hit = p[0]; });
+        v = hit || '';
+      }
+      out[q.id] = v;
+    });
+    return out;
+  }
+
   /* Each answer is queued; text is logged when the pupil pauses or leaves the box. */
   function setAnswer(id, value, commit) {
     ANSWERS[id] = value; paint(id); progress();
@@ -329,7 +345,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
     if (!EVENTS.length) return Promise.resolve();
     var batch = EVENTS.splice(0, EVENTS.length);
     saving = true; $('saveText').textContent = 'Saving...';
-    return api('save', { events: batch, answers: ANSWERS, attempt: ATTEMPT })
+    return api('save', { events: batch, answers: toWire(ANSWERS), attempt: ATTEMPT })
       .then(function () { $('saveText').textContent = 'Saved'; })
       .catch(function () { EVENTS = batch.concat(EVENTS); $('saveText').textContent = 'Not saved yet, will retry'; clearTimeout(timer); timer = setTimeout(flush, 5000); })
       .then(function () { saving = false; });
@@ -338,14 +354,15 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyUpe2LghNuAeIW5WZfLmgJoo
 
   /* ---------- submit ---------- */
   $('btnSubmit').onclick = function () {
-    var missing = QUIZ.questions.filter(function (q) { return !String(ANSWERS[q.id] || '').trim(); });
+    var wire = toWire(ANSWERS);
+    var missing = QUIZ.questions.filter(function (q) { return !wire[q.id]; });
     if (missing.length) {
-      msg('Please answer every question. Missing: ' + missing.map(function (q) { return q.id.replace('Q', ''); }).join(', '), 'err');
+      msg('Please answer every question. In Part 1 write trait, feeling, evidence or action. Missing: ' + missing.map(function (q) { return q.id.replace('Q', ''); }).join(', '), 'err');
       $('box-' + missing[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
     }
     $('btnSubmit').disabled = true; msg('Submitting...');
     clearTimeout(timer);
-    flush().then(function () { return api('submit', { answers: ANSWERS }); }).then(function (r) {
+    flush().then(function () { return api('submit', { answers: wire }); }).then(function (r) {
       msg('');
       lsSet({ student: STUDENT });
       $('quizArea').hidden = true;
