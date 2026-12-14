@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressions and Feelings: the ACT Method</title>
+<style>
+  :root{--ink:#1f2430;--muted:#5b6475;--line:#d9dee7;--bg:#f6f7fb;--card:#fff;--accent:#2f5bd3;--accentSoft:#e8eefc;
+        --trait:#7a3fb5;--traitSoft:#f1e8fa;--feel:#c2410c;--feelSoft:#fdeee6;--ok:#1b7a2f;--okSoft:#e6f4ea;--bad:#b3261e;--badSoft:#fce8e6;--chk:#8a6d00;--chkSoft:#fff6d1}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:18px 20px 0}
+  header h1{margin:0 0 2px;font-size:1.45rem}
+  header p{margin:0 0 12px;color:var(--muted)}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{border:0;background:none;padding:10px 14px;font:inherit;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
+  nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 80px}
+  section.view{display:none}section.view.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+  h2{font-size:1.2rem;margin:0 0 10px}h3{font-size:1.05rem;margin:14px 0 6px}
+  table{border-collapse:collapse;width:100%;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--bg)}
+  .steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+  .step b.big{display:block;font-size:1.7rem;color:var(--accent);line-height:1}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.85rem;font-weight:600}
+  .p-trait{background:var(--traitSoft);color:var(--trait)}.p-feel{background:var(--feelSoft);color:var(--feel)}
+  .p-ev{background:var(--accentSoft);color:var(--accent)}.p-act{background:#eceff3;color:#444}
+  .bank{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bank div{border-radius:10px;padding:10px 12px}
+  .bank .t{background:var(--traitSoft)}.bank .f{background:var(--feelSoft)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+  .chip.t{color:var(--trait);border-color:#d8c3ee}.chip.f{color:var(--feel);border-color:#f4c9b2}
+  .chip:disabled{cursor:default}
+  .rule{border-left:4px solid var(--accent);background:var(--accentSoft);padding:10px 12px;border-radius:6px}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  input[type=text],textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #b9c1cf;border-radius:8px;background:#fff}
+  textarea{min-height:70px;resize:vertical}
+  input:focus,textarea:focus{outline:3px solid var(--accentSoft);border-color:var(--accent)}
+  .btn{display:inline-block;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}
+  .btn.sec{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .btn.warn{background:#9a3412}
+  .btn:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .msg{padding:10px 12px;border-radius:8px;margin:10px 0}
+  .msg.err{background:var(--badSoft);color:var(--bad)}.msg.info{background:var(--accentSoft)}.msg.ok{background:var(--okSoft);color:var(--ok)}
+  .partHead{margin:26px 0 10px;font-size:1.1rem;color:var(--accent)}
+  .passage{white-space:pre-wrap;background:#fbfaf6;border:1px solid #ebe5d3;border-radius:8px;padding:12px 14px;font-family:Georgia,"Times New Roman",serif;margin:0 0 12px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  .q .num{font-weight:700;color:var(--muted);font-size:.9rem}
+  .q .prompt{font-weight:600;margin:2px 0 8px}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+  .opt.sel{border-color:var(--accent);background:var(--accentSoft);font-weight:600}
+  .hint{font-size:.88rem;color:var(--muted);margin-top:6px}
+  .done{border-color:#b8d9c1}
+  #progress{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 14px;display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+  .rv{border-left:5px solid var(--line)}
+  .rv.ok{border-left-color:var(--ok)}.rv.bad{border-left-color:var(--bad)}.rv.chk{border-left-color:#d4a800}
+  .tag{font-weight:700}.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.chk{color:var(--chk)}
+  .model{background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:8px}
+  .big{font-size:1.6rem;font-weight:800}
+  @media (max-width:560px){.bank{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Impressions and Feelings: the ACT Method</h1>
+  <p>Cambridge Lower Secondary English, Stage 7. Turn what a character does into what they are like or how they feel.</p>
+  <nav>
+    <button data-v="guide" class="on">1. Guide</button>
+    <button data-v="quiz">2. Quiz</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============================ GUIDE ============================ -->
+<section class="view on" id="v-guide">
+  <div class="card">
+    <h2>Why answers lose marks</h2>
+    <p>Many answers retell what the character <b>does</b>. The question wants what the character <b>is like</b> or how they <b>feel</b>. The action is your evidence, not your answer.</p>
+    <table>
+      <tr><th>Answer</th><th>Mark</th><th>Why</th></tr>
+      <tr><td>He gives the money back.</td><td>0</td><td>An action. It retells the story.</td></tr>
+      <tr><td>He is honest.</td><td>1</td><td>A character trait.</td></tr>
+      <tr><td>He feels guilty.</td><td>1</td><td>A feeling.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Step 0: what does the question want?</h2>
+    <table>
+      <tr><th>If the question says...</th><th>It wants</th></tr>
+      <tr><td>impression, personality, character, what kind of person, what does this suggest about</td><td><span class="pill p-trait">Trait</span> what they are like all the time</td></tr>
+      <tr><td>feel, feelings, mood, reaction, emotions, how ... feels</td><td><span class="pill p-feel">Feeling</span> how they feel at that moment</td></tr>
+      <tr><td>detail, evidence, quotation, which words, which phrase, copy</td><td><span class="pill p-ev">Evidence</span> words copied from the text</td></tr>
+      <tr><td>what does ... do, what happens when</td><td><span class="pill p-act">Action</span> what they do</td></tr>
+    </table>
+    <p class="hint">"Adjective" on its own does not tell you which. "An adjective to describe George" wants a trait. "An adjective which describes how George <b>feels</b>" wants a feeling.</p>
+  </div>
+
+  <div class="card">
+    <h2>The ACT method</h2>
+    <div class="steps">
+      <div class="step"><b class="big">A</b><b>Action.</b> Find what the character does, says or thinks. Underline it.</div>
+      <div class="step"><b class="big">C</b><b>Change it into a trait</b> (or a feeling if the question says "feel"). Trait: "What kind of person would do this?" Feeling: "How would I feel if I did this?"</div>
+      <div class="step"><b class="big">T</b><b>Tie it.</b> Write your one word first, then the evidence in quotation marks.</div>
+    </div>
+    <h3>Example</h3>
+    <p>Action: George hides the money under his bed.<br>
+       Trait: George is <b>secretive</b>. Feeling: George feels <b>nervous</b>.<br>
+       Evidence: "He hides the money under his bed."</p>
+    <div class="rule"><b>Golden rule:</b> your answer is one word that fits after "he is" or "he feels". The action goes on the evidence line only.</div>
+  </div>
+
+  <div class="card">
+    <h2>Sentence frames</h2>
+    <p><span class="pill p-trait">Trait</span> X is ______ because ______.</p>
+    <p><span class="pill p-feel">Feeling</span> X feels ______ because ______.</p>
+    <p><span class="pill p-ev">Evidence</span> The text says "______".</p>
+    <div class="row"><button class="btn" data-go="quiz">Next: the quiz</button></div>
+  </div>
+</section>
+
+<!-- ============================ QUIZ ============================ -->
+<section class="view" id="v-quiz">
+  <div id="qMsg"></div>
+
+  <div class="card" id="login">
+    <h2>Before you start</h2>
+    <p id="quizInfo" class="hint">Loading the quiz...</p>
+    <label for="inName">Full name</label><input type="text" id="inName" autocomplete="name">
+    <label for="inClass">Class</label><input type="text" id="inClass">
+    <div id="idWrap" hidden><label for="inId">Student ID</label><input type="text" id="inId" autocomplete="off"></div>
+    <div class="row"><button class="btn" id="btnStart" disabled>Start</button></div>
+  </div>
+
+  <div class="card" id="status" hidden></div>
+
+  <div id="quizArea" hidden>
+    <div class="card">
+    <h2>Word bank</h2>
+    <p>Use these words in your answers. You can also tap them under each question.</p>
+    <div class="bank">
+      <div class="t"><b>Traits</b> (what someone <b>is</b> like)<div class="chips" id="bankTraits"></div></div>
+      <div class="f"><b>Feelings</b> (how someone <b>feels now</b>)<div class="chips" id="bankFeels"></div></div>
+    </div>
+    <h3>Words that score nothing</h3>
+    <p><b>nice, good, bad, OK</b>: too vague. <b>Any action</b> ("he took it"): that is evidence, not a trait or feeling.</p>
+    </div>
+    <div id="progress"><span id="progText"></span><span id="saveText" class="hint"></span></div>
+    <div id="questions"></div>
+    <div class="card">
+      <p>Check every answer. Traits and feelings: one word. Evidence: copy the words from the extract.</p>
+      <div class="row"><button class="btn" id="btnSubmit">Submit my answers</button></div>
+    </div>
+  </div>
+
+  <div id="reviewArea" hidden></div>
+</section>
+</main>
+
+<script>
+/* Paste the Apps Script web app link (ending in /exec) between the quotes. */
+var API_URL = '';
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var QUIZ = null, STUDENT = null, SESSION = null, ANSWERS = {}, SAVED = {}, EVENTS = [], ATTEMPT = 1, timer = null, saving = false;
+  var STORE = 'impressions-quiz-v1';
+
+  /* ---------- tabs ---------- */
+  function show(v) {
+    document.querySelectorAll('nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+    document.querySelectorAll('section.view').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('nav button').forEach(function (b) { b.onclick = function () { show(b.dataset.v); }; });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { show(b.dataset.go); }; });
+
+  /* ---------- API ---------- */
+  function api(action, extra) {
+    var body = Object.assign({ action: action, student: STUDENT }, extra || {});
+    if (window.MOCK_API) { try { return Promise.resolve(window.MOCK_API(body)); } catch (e) { return Promise.reject(e); } }
+    if (!API_URL) return Promise.reject(new Error('This quiz is not connected to the teacher\'s Google Sheet yet. Please tell your teacher.'));
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error(j.error || 'Something went wrong.'); return j.data; });
+  }
+  function msg(text, kind) { $('qMsg').innerHTML = text ? '<div class="msg ' + (kind || 'info') + '">' + esc(text) + '</div>' : ''; }
+
+  /* ---------- local backup ---------- */
+  function lsGet() { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; } }
+  function lsSet(o) { try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------- word bank ---------- */
+  function renderBank(bank) {
+    $('bankTraits').innerHTML = bank.traits.map(function (w) { return '<span class="chip t">' + esc(w) + '</span>'; }).join('');
+    $('bankFeels').innerHTML = bank.feelings.map(function (w) { return '<span class="chip f">' + esc(w) + '</span>'; }).join('');
+  }
+
+  function renderTexts(qs) {
+    var seen = {}, html = '';
+    qs.forEach(function (q) {
+      if (!q.passage || seen[q.passage] || q.passage.length < 120) return;
+      seen[q.passage] = 1;
+      var parts = q.passage.split('\n\n'), title = parts.length > 1 ? parts.shift() : q.part;
+      html += '<div class="card"><h2>' + esc(title) + '</h2><div class="passage">' + esc(parts.join('\n\n')) + '</div></div>';
+    });
+    $('textList').innerHTML = html;
+  }
+
+  /* ---------- load ---------- */
+  api('quiz').then(function (d) {
+    QUIZ = d;
+    renderBank(d.wordBank);
+    $('quizInfo').textContent = d.questions.length + ' questions. Everything you write is saved as you go. You have ' +
+      d.maxAttempts + ' attempts. Your ' + (d.gradePolicy === 'LATEST' ? 'latest' : 'best') + ' score counts.';
+    $('idWrap').hidden = !d.useStudentId;
+    $('btnStart').disabled = false;
+    var saved = lsGet();
+    if (saved.student) { $('inName').value = saved.student.name || ''; $('inClass').value = saved.student.cls || ''; $('inId').value = saved.student.studentId || ''; }
+  }).catch(function (e) { $('quizInfo').textContent = e.message; });
+
+  /* ---------- start ---------- */
+  $('btnStart').onclick = function () {
+    STUDENT = { name: $('inName').value.trim(), cls: $('inClass').value.trim(), studentId: $('inId').value.trim() };
+    if (!STUDENT.name || !STUDENT.cls || (QUIZ.useStudentId && !STUDENT.studentId)) { msg(QUIZ.useStudentId ? 'Please fill in your name, class and student ID.' : 'Please fill in your full name and class.', 'err'); return; }
+    startQuiz();
+  };
+  function startQuiz() {
+    $('btnStart').disabled = true; msg('Checking...');
+    api('start').then(function (s) {
+      msg('');
+      SESSION = s; lsSet({ student: STUDENT });
+      $('login').hidden = true;
+      if (s.revealed) { loadReview(); return; }
+      if (s.attemptsLeft <= 0) { statusCard('You have used all your attempts.', true); return; }
+      ATTEMPT = s.attemptsUsed + 1;
+      if (s.attemptsUsed > 0) statusCard('Attempt ' + ATTEMPT + ' of ' + QUIZ.maxAttempts + ', ' + s.name + '. Your last answers are filled in. Change the ones you want to improve.', false);
+      ANSWERS = {};
+      var local = lsGet();
+      if (s.draft && s.draft.answers && Object.keys(s.draft.answers).length) ANSWERS = Object.assign({}, s.draft.answers);
+      else if (s.lastAnswers) ANSWERS = Object.assign({}, s.lastAnswers);
+      if (local.key === keyOf() && local.attempt === ATTEMPT && local.answers) {
+        Object.keys(local.answers).forEach(function (k) { if (local.answers[k]) ANSWERS[k] = local.answers[k]; });
+      }
+      SAVED = Object.assign({}, s.draft && s.draft.answers ? s.draft.answers : {});
+      renderQuestions();
+      $('quizArea').hidden = false;
+    }).catch(function (e) { $('btnStart').disabled = false; $('login').hidden = false; msg(e.message, 'err'); });
+  }
+  function keyOf() { return QUIZ.useStudentId ? (STUDENT.studentId || '').toUpperCase() : (STUDENT.name + '|' + STUDENT.cls).toUpperCase().replace(/\s+/g, ''); }
+
+  function statusCard(text, finishOnly) {
+    var el = $('status'); el.hidden = false;
+    el.innerHTML = '<p>' + esc(text) + '</p>' + (finishOnly ? '<div class="row"><button class="btn warn" id="btnFin2">See my answers</button></div>' : '');
+    if (finishOnly) $('btnFin2').onclick = finish;
+  }
+
+  /* ---------- questions ---------- */
+  function renderQuestions() {
+    var html = '', lastPart = '', lastPassage = null;
+    QUIZ.questions.forEach(function (q, i) {
+      if (q.part !== lastPart) { html += '<h2 class="partHead">' + esc(q.part) + '</h2>'; lastPart = q.part; lastPassage = null; }
+      if (q.passage && q.passage !== lastPassage) {
+        var pp = q.passage.split('\n\n'), pt = pp.length > 1 ? pp.shift() : '';
+        html += '<div class="passage">' + (pt ? '<b>' + esc(pt) + '</b>\n\n' : '') + esc(pp.join('\n\n')) + '</div>';
+      }
+      lastPassage = q.passage;
+      html += '<div class="q" id="box-' + q.id + '"><div class="num">Question ' + (i + 1) + '</div><div class="prompt">' + esc(q.prompt) + '</div>';
+      if (q.kind === 'type') {
+        q.options.forEach(function (o) {
+          html += '<button type="button" class="opt" data-q="' + q.id + '" data-a="' + o.letter + '">' + o.letter + ') ' + esc(o.text) + '</button>';
+        });
+      } else if (q.kind === 'word') {
+        html += '<input type="text" maxlength="60" data-q="' + q.id + '" placeholder="One word">';
+        html += '<div class="hint">Tap a word to use it, or type your own.</div><div class="chips">' +
+          QUIZ.wordBank.traits.map(function (w) { return '<button type="button" class="chip t" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') +
+          QUIZ.wordBank.feelings.map(function (w) { return '<button type="button" class="chip f" data-fill="' + q.id + '">' + esc(w) + '</button>'; }).join('') + '</div>';
+      } else if (q.kind === 'evidence') {
+        html += '<textarea maxlength="400" data-q="' + q.id + '" placeholder="Copy the words from the extract"></textarea>';
+      } else {
+        html += '<textarea maxlength="400" data-q="' + q.id + '" placeholder="Write your full answer"></textarea><div class="hint">Use: one word from the word bank, then "because", then a quotation.</div>';
+      }
+      html += '</div>';
+    });
+    $('questions').innerHTML = html;
+
+    $('questions').querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { setAnswer(b.dataset.q, b.dataset.a, true); };
+    });
+    $('questions').querySelectorAll('input[data-q],textarea[data-q]').forEach(function (el) {
+      el.value = ANSWERS[el.dataset.q] || '';
+      el.addEventListener('input', function () { setAnswer(el.dataset.q, el.value, false); });
+      el.addEventListener('change', function () { setAnswer(el.dataset.q, el.value, true); });
+    });
+    $('questions').querySelectorAll('[data-fill]').forEach(function (b) {
+      b.onclick = function () {
+        var input = $('questions').querySelector('input[data-q="' + b.dataset.fill + '"]');
+        input.value = b.textContent; setAnswer(b.dataset.fill, b.textContent, true);
+      };
+    });
+    QUIZ.questions.forEach(function (q) { paint(q.id); });
+    progress();
+  }
+
+  function paint(id) {
+    var box = $('box-' + id); if (!box) return;
+    box.classList.toggle('done', !!String(ANSWERS[id] || '').trim());
+    box.querySelectorAll('.opt').forEach(function (b) { b.classList.toggle('sel', ANSWERS[id] === b.dataset.a); });
+  }
+  function progress() {
+    var n = QUIZ.questions.filter(function (q) { return String(ANSWERS[q.id] || '').trim(); }).length;
+    $('progText').textContent = 'Answered ' + n + ' of ' + QUIZ.questions.length + ' | Attempt ' + ATTEMPT + ' of ' + QUIZ.maxAttempts;
+  }
+
+  /* Each answer is queued; text is logged when the pupil pauses or leaves the box. */
+  function setAnswer(id, value, commit) {
+    ANSWERS[id] = value; paint(id); progress();
+    lsSet({ student: STUDENT, key: keyOf(), attempt: ATTEMPT, answers: ANSWERS });
+    clearTimeout(timer);
+    timer = setTimeout(flush, commit ? 600 : 2500);
+  }
+  function collectEvents() {
+    var t = Date.now();
+    QUIZ.questions.forEach(function (q) {
+      var now = String(ANSWERS[q.id] || '').trim(), before = String(SAVED[q.id] || '').trim();
+      if (now !== before) { EVENTS.push({ q: q.id, a: now, prev: before, t: t, attempt: ATTEMPT }); SAVED[q.id] = now; }
+    });
+  }
+  function flush() {
+    if (saving) { clearTimeout(timer); timer = setTimeout(flush, 1000); return Promise.resolve(); }
+    collectEvents();
+    if (!EVENTS.length) return Promise.resolve();
+    var batch = EVENTS.splice(0, EVENTS.length);
+    saving = true; $('saveText').textContent = 'Saving...';
+    return api('save', { events: batch, answers: ANSWERS, attempt: ATTEMPT })
+      .then(function () { $('saveText').textContent = 'Saved'; })
+      .catch(function () { EVENTS = batch.concat(EVENTS); $('saveText').textContent = 'Not saved yet, will retry'; clearTimeout(timer); timer = setTimeout(flush, 5000); })
+      .then(function () { saving = false; });
+  }
+  window.addEventListener('beforeunload', function () { collectEvents(); });
+
+  /* ---------- submit ---------- */
+  $('btnSubmit').onclick = function () {
+    var missing = QUIZ.questions.filter(function (q) { return !String(ANSWERS[q.id] || '').trim(); });
+    if (missing.length) {
+      msg('Please answer every question. Missing: ' + missing.map(function (q) { return q.id.replace('Q', ''); }).join(', '), 'err');
+      $('box-' + missing[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
+    $('btnSubmit').disabled = true; msg('Submitting...');
+    clearTimeout(timer);
+    flush().then(function () { return api('submit', { answers: ANSWERS }); }).then(function (r) {
+      msg('');
+      lsSet({ student: STUDENT });
+      $('quizArea').hidden = true;
+      var el = $('status'); el.hidden = false;
+      var html = '<h2>Attempt ' + r.attempt + ' submitted</h2><p class="big">' + r.score + ' / ' + r.total + '</p>';
+      if (r.toCheck) html += '<p>' + r.toCheck + ' of your answers will be checked by your teacher, so your score may go up.</p>';
+      if (r.attemptsLeft > 0) {
+        html += '<p>You have ' + r.attemptsLeft + ' more attempt. Read the guide and word bank again, then try to improve. Or finish now to see the answers. If you finish, you cannot try again.</p>' +
+          '<div class="row"><button class="btn" id="btnAgain">Try again</button><button class="btn warn" id="btnFin">Finish and see answers</button></div>';
+      } else {
+        html += '<div class="row"><button class="btn" id="btnFin">See my answers</button></div>';
+      }
+      el.innerHTML = html;
+      if ($('btnAgain')) $('btnAgain').onclick = function () { el.hidden = true; $('btnSubmit').disabled = false; window.scrollTo(0, 0); startQuiz(); };
+      $('btnFin').onclick = finish;
+      window.scrollTo(0, 0);
+    }).catch(function (e) { $('btnSubmit').disabled = false; msg(e.message, 'err'); });
+  };
+
+  /* ---------- review ---------- */
+  function finish() {
+    if (!confirmFinish()) return;
+    msg('Loading your answers...');
+    api('finish').then(renderReview).catch(function (e) { msg(e.message, 'err'); });
+  }
+  function confirmFinish() { return window.MOCK_API || window.confirm('After you see the answers you cannot try again. Continue?'); }
+  function loadReview() { api('review').then(renderReview).catch(function (e) { msg(e.message, 'err'); }); }
+
+  function renderReview(r) {
+    msg(''); $('status').hidden = true; $('quizArea').hidden = true;
+    var html = '<div class="card"><h2>Your answers</h2><p class="big">' + r.score + ' / ' + r.total + '</p>' +
+      (r.pending ? '<p>' + r.pending + ' answers are waiting for your teacher to check.</p>' : '') +
+      '<div class="row"><button class="btn sec" id="btnPdf">Download as PDF</button></div></div>';
+    var lastPart = '', lastPassage = null;
+    r.items.forEach(function (it, i) {
+      if (it.part !== lastPart) { html += '<h2 class="partHead">' + esc(it.part) + '</h2>'; lastPart = it.part; lastPassage = null; }
+      if (it.passage && it.passage !== lastPassage) html += '<div class="passage">' + esc(it.passage) + '</div>';
+      lastPassage = it.passage;
+      var c = it.mark === 1 ? 'ok' : (it.mark === 'CHECK' ? 'chk' : 'bad');
+      var t = it.mark === 1 ? 'Correct' : (it.mark === 'CHECK' ? 'Your teacher will check this' : 'Not correct');
+      html += '<div class="q rv ' + c + '"><div class="num">Question ' + (i + 1) + '</div><div class="prompt">' + esc(it.prompt) + '</div>' +
+        '<div><b>Your answer:</b> ' + esc(it.yourAnswer) + ' <span class="tag ' + c + '">' + t + '</span></div>';
+      if (it.mark !== 1) html += '<div class="model"><b>Model answer:</b> ' + esc(it.model) + '<br><b>Why:</b> ' + esc(it.explanation) + '</div>';
+      html += '</div>';
+    });
+    $('reviewArea').innerHTML = html; $('reviewArea').hidden = false;
+    $('btnPdf').onclick = function () {
+      $('btnPdf').disabled = true;
+      api('pdf').then(function (p) {
+        var bin = atob(p.base64), bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([bytes], { type: /\.html$/.test(p.fileName) ? 'text/html' : 'application/pdf' }));
+        a.download = p.fileName; document.body.appendChild(a); a.click(); a.remove();
+      }).catch(function (e) { msg(e.message, 'err'); }).then(function () { $('btnPdf').disabled = false; });
+    };
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>
